@@ -1,0 +1,11 @@
+# Copyrighted exam material -- never commit
+*.pdf
+*.jpg
+*.jpeg
+*.png
+
+# Derived: rebuild with ./vocab.py build
+*.apkg
+
+.venv/
+__pycache__/
