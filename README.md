@@ -18,20 +18,20 @@ the PDFs and their page images are copyrighted and gitignored, and
 
 ## Setup
 
-```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-```
+`brew install uv`. There is no venv to create: `vocab.py` carries its
+dependencies in a PEP 723 header and its shebang is `uv run --script`, so uv
+builds and caches the environment on first run.
 
-Recorded versions: Python 3.14.3, `genanki==0.13.1`, `anki==26.8.1`,
-poppler's `pdfimages`/`pdftotext` for page extraction (Homebrew).
+Recorded versions: uv 0.9.18, `genanki==0.13.1`, `anki==26.8.1` (pinned in
+the script header, needs Python >=3.13), poppler's `pdfimages`/`pdftotext`
+for page extraction (Homebrew).
 
 ## Use
 
 ```bash
-.venv/bin/python vocab.py merge batch.csv --tag keg-a1-48   # add a paper
-.venv/bin/python vocab.py build                             # -> vocab.apkg
-.venv/bin/python vocab.py selfcheck                         # assertions
+./vocab.py merge batch.csv --tag keg-a1-48   # add a paper
+./vocab.py build                             # -> vocab.apkg
+./vocab.py selfcheck                         # assertions
 open -a Anki vocab.apkg
 ```
 

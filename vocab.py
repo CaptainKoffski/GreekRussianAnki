@@ -1,9 +1,15 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.13"
+# dependencies = ["genanki==0.13.1", "anki==26.8.1"]
+# ///
 """Greek -> Russian vocabulary master list -> Anki deck.
 
     ./vocab.py merge batch.csv --tag keg-a1-47   # append new lemmas to vocab.csv
     ./vocab.py build                             # vocab.csv -> vocab.apkg
     ./vocab.py selfcheck                         # assert merge still behaves
+
+uv reads the header above and builds the environment on first run.
 
 The Greek column is the note identity (Anki GUID). Read the README before
 editing it -- editing a Greek lemma orphans the existing card.

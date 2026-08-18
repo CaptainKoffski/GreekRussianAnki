@@ -73,8 +73,8 @@ the level tag in column 3 (`A1`).
 ## 5. Merge and build
 
 ```bash
-.venv/bin/python vocab.py merge "$SCRATCH/batch.csv" --tag keg-a1-47
-.venv/bin/python vocab.py build
+./vocab.py merge "$SCRATCH/batch.csv" --tag keg-a1-47
+./vocab.py build
 ```
 
 `merge` skips lemmas already in `vocab.csv` and prints what it skipped. Show
